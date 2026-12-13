@@ -1,10 +1,10 @@
 import { useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Star, Check, ChefHat, Clock, Users } from "lucide-react";
+import { Star, ChefHat, Clock, Users } from "lucide-react";
 import { GlobalContext } from "../context";
 
 export default function RecipeItem({ recipe, showActions = false }) {
-  const { saveRecipe, removeRecipe, user, handleAddToFavorite, isRecipeInFavorites } = useContext(GlobalContext);
+  const { user, handleAddToFavorite, isRecipeInFavorites } = useContext(GlobalContext);
   const navigate = useNavigate();
   
   const isSaved = user?.savedRecipes?.some(

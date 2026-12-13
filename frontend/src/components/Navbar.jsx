@@ -1,12 +1,11 @@
 import { useContext, useState, useEffect } from "react";
 import { useLocation, Link } from "react-router-dom";
 import { GlobalContext } from "../context";
-import { Search, Sun, Moon, Menu, X, ChefHat, User, Heart } from "lucide-react";
+import { Sun, Moon, Menu, X, ChefHat, User, Heart } from "lucide-react";
 import { useTheme } from "next-themes";
 
 export default function Navbar() {
-  const { searchParam, setSearchParam, handleSubmit, user, logoutUser } =
-    useContext(GlobalContext);
+  const { user, logoutUser } = useContext(GlobalContext);
 
   const { theme, setTheme } = useTheme();
   const [isMenuOpen, setIsMenuOpen] = useState(false);

@@ -1,10 +1,8 @@
 "use client"
 
-import { useEffect, useState, useContext } from "react"
-import { useNavigate, Link } from "react-router-dom"
+import { useEffect, useState } from "react"
+import { Link } from "react-router-dom"
 import { ChefHat, Filter, Search, Star, Clock, Users, ChefHat as ChefIcon } from "lucide-react"
-import { GlobalContext } from "../context"
-import { notificationSystem } from "../components/Notification"
 
 export default function CommunityRecipes() {
   const [recipes, setRecipes] = useState([])
@@ -21,8 +19,6 @@ export default function CommunityRecipes() {
   const [showFilters, setShowFilters] = useState(false)
   const [availableTags, setAvailableTags] = useState([])
   
-  const { user, saveRecipe } = useContext(GlobalContext)
-  const navigate = useNavigate()
   
   // Extract unique tags from recipes
   useEffect(() => {
@@ -144,27 +140,6 @@ export default function CommunityRecipes() {
     setSearchTerm("")
   }
   
-  const handleSaveRecipe = async (recipeId) => {
-    if (!user) {
-      navigate("/login")
-      return
-    }
-    
-    try {
-      const result = await saveRecipe(recipeId);
-      
-      if (result.error) {
-        throw new Error(result.error);
-      }
-      
-      // Show success message
-      notificationSystem.show('Recipe saved successfully!', 'success');
-    } catch (error) {
-      console.error(error)
-      notificationSystem.show('Failed to save recipe: ' + error.message, 'error');
-    }
-  }
-
   return (
     <div className="py-8">
       <h1 className="page-heading">Community Recipes</h1>

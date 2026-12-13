@@ -14,7 +14,7 @@ export default function RecipeDetail() {
   const [isSubmittingReview, setIsSubmittingReview] = useState(false);
   const [reviewError, setReviewError] = useState(null);
   const [relatedRecipes, setRelatedRecipes] = useState([]);
-  const [loadingRelated, setLoadingRelated] = useState(false);
+  const [, setLoadingRelated] = useState(false);
   
   const { id } = useParams();
   const navigate = useNavigate();
@@ -27,6 +27,8 @@ export default function RecipeDetail() {
   
   useEffect(() => {
     async function fetchRecipe() {
+      // The recipe loaded by this run; `recipe` state still holds the previous value here
+      let loaded = null;
       try {
         setLoading(true);
         setError(null);
@@ -60,6 +62,7 @@ export default function RecipeDetail() {
             };
             
             setRecipe(standardizedRecipe);
+            loaded = standardizedRecipe;
           } catch (err) {
             console.error('Error fetching community recipe:', err);
             throw new Error('Failed to load community recipe. Please try again later.');
@@ -100,6 +103,7 @@ export default function RecipeDetail() {
             };
             
             setRecipe(standardizedRecipe);
+            loaded = standardizedRecipe;
           } catch (err) {
             console.error('Error fetching Forkify recipe:', err);
             throw new Error('Failed to load recipe. Please try again later.');
@@ -107,8 +111,8 @@ export default function RecipeDetail() {
         }
         
         // After fetching recipe, get related recipes
-        if (recipe) {
-          fetchRelatedRecipes(recipe);
+        if (loaded) {
+          fetchRelatedRecipes(loaded);
         }
       } catch (error) {
         setError(error.message);
@@ -186,11 +190,6 @@ export default function RecipeDetail() {
   
   // Check if user has already reviewed this recipe
   const hasReviewed = user && recipe?.reviews?.some(
-    review => review.user === user._id
-  );
-  
-  // Find user's review if exists
-  const userReview = user && recipe?.reviews?.find(
     review => review.user === user._id
   );
   

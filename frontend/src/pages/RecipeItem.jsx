@@ -1,5 +1,5 @@
 import { useEffect, useState, useContext } from "react";
-import { useParams, Link, useNavigate } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { ChefHat, ArrowLeft, Clock, Users, Star } from "lucide-react";
 import { GlobalContext } from "../context";
 
@@ -8,7 +8,6 @@ export default function RecipeItem() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const { id } = useParams();
-  const navigate = useNavigate();
   const { handleAddToFavorite, favoritesList } = useContext(GlobalContext);
   
   useEffect(() => {

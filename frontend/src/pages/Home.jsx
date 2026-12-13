@@ -4,7 +4,7 @@ import { useContext, useState, useEffect } from "react"
 import { Link } from "react-router-dom"
 import { GlobalContext } from "../context"
 import RecipeItem from "../components/RecipeItem"
-import { Search, ChefHat, ArrowRight, Star, Clock, Users } from "lucide-react"
+import { Search, ChefHat, ArrowRight } from "lucide-react"
 
 export default function Home() {
   const { 
