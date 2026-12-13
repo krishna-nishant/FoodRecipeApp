@@ -161,7 +161,7 @@ export default function RecipeDetail() {
       } else {
         // For external recipes, fetch from Forkify API
         const response = await fetch(
-          `https://forkify-api.herokuapp.com/api/v2/recipes?search=${currentRecipe.title}`
+          `https://forkify-api.herokuapp.com/api/v2/recipes?search=${encodeURIComponent(currentRecipe.title)}`
         );
         
         if (!response.ok) {
