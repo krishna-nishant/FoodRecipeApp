@@ -9,7 +9,16 @@ export default function GlobalState({ children }) {
   const [loading, setLoading] = useState(false)
   const [recipeList, setRecipeList] = useState([])
   const [recipeDetailsData, setRecipeDetailsData] = useState(null)
-  const [favoritesList, setFavoritesList] = useState([]) // State for favorites
+  // Favorites are read from local storage up front so the save effect below
+  // never overwrites them with the initial empty list
+  const [favoritesList, setFavoritesList] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("favoritesList")) || []
+    } catch {
+      localStorage.removeItem("favoritesList")
+      return []
+    }
+  })
   const [communityRecipes, setCommunityRecipes] = useState([]) // State for community recipes
   const [user, setUser] = useState(null) // User state
   const [authLoading, setAuthLoading] = useState(false) // Auth loading state
@@ -32,14 +41,9 @@ export default function GlobalState({ children }) {
     }
   }, [])
 
-  // Load favorites and community recipes from local storage on mount
+  // Load community recipes from local storage on mount
   useEffect(() => {
     try {
-      const storedFavorites = localStorage.getItem("favoritesList");
-      if (storedFavorites) {
-        setFavoritesList(JSON.parse(storedFavorites));
-      }
-
       const storedCommunityRecipes = localStorage.getItem("communityRecipes");
       if (storedCommunityRecipes) {
         setCommunityRecipes(JSON.parse(storedCommunityRecipes));
@@ -47,16 +51,14 @@ export default function GlobalState({ children }) {
     } catch (error) {
       console.error('Error loading data from localStorage:', error)
       // Clear potentially corrupted data
-      localStorage.removeItem("favoritesList")
       localStorage.removeItem("communityRecipes")
     }
   }, []);
 
-  // Save favorites to local storage whenever favoritesList changes
+  // Save favorites to local storage whenever favoritesList changes (including
+  // when the last favorite is removed)
   useEffect(() => {
-    if (favoritesList.length > 0) {
-      localStorage.setItem("favoritesList", JSON.stringify(favoritesList));
-    }
+    localStorage.setItem("favoritesList", JSON.stringify(favoritesList));
   }, [favoritesList]);
 
   // Save community recipes to local storage whenever communityRecipes changes
