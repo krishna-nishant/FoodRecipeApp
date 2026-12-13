@@ -18,7 +18,6 @@ export default function Home() {
   
   const [communityRecipes, setCommunityRecipes] = useState([])
   const [loadingCommunity, setLoadingCommunity] = useState(true)
-  const [initialLoaded, setInitialLoaded] = useState(false)
   
   // Fetch some community recipes for the homepage
   useEffect(() => {
@@ -26,22 +25,23 @@ export default function Home() {
       setLoadingCommunity(true);
       try {
         // Always fetch fresh data for community recipes
-        const recipes = await fetchCommunityRecipes({ limit: 3, keepState: true });
-        setCommunityRecipes(recipes || []);
+        const recipes = await fetchCommunityRecipes();
+        setCommunityRecipes((recipes || []).slice(0, 3));
       } catch (error) {
         console.error("Error fetching community recipes:", error);
         setCommunityRecipes([]);
       } finally {
         setLoadingCommunity(false);
-        setInitialLoaded(true);
       }
     };
     
     loadCommunityRecipes();
   }, [fetchCommunityRecipes]);
 
-  // Show loading state for initial load only, and only if we don't have recipes yet
-  if ((loading && !recipeList.length) || (!initialLoaded && !communityRecipes.length)) {
+  // Show a full-page loader only while a search is running. Community recipes
+  // have their own loading state below, so the hero and search box render
+  // immediately even while the backend is waking up.
+  if (loading && !recipeList.length) {
     return (
       <div className="flex justify-center items-center min-h-[60vh]">
         <ChefHat className="h-8 w-8 animate-spin text-primary" />
@@ -147,7 +147,7 @@ export default function Home() {
         {loadingCommunity && communityRecipes.length === 0 ? (
           <div className="flex justify-center items-center py-12 bg-gray-50 dark:bg-gray-800 rounded-lg">
             <ChefHat className="h-6 w-6 animate-spin text-primary" />
-            <p className="ml-2 text-gray-600 dark:text-gray-400">Loading community recipes...</p>
+            <p className="ml-2 text-gray-600 dark:text-gray-400">Loading community recipes... (the free API server can take up to a minute to wake up)</p>
           </div>
         ) : communityRecipes.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
