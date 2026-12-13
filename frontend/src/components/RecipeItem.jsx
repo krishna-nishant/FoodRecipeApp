@@ -59,7 +59,7 @@ export default function RecipeItem({ recipe, showActions = false }) {
         <div className="h-48 overflow-hidden">
           <img 
             src={isCommunityRecipe && recipe.image
-              ? `${process.env.REACT_APP_API_URL || 'http://localhost:5000'}${recipe.image.startsWith('/') ? '' : '/'}${recipe.image}`
+              ? `${(process.env.REACT_APP_API_URL || 'http://localhost:5000').replace(/\/api\/?$/, '')}${recipe.image.startsWith('/') ? '' : '/'}${recipe.image}`
               : recipe.image_url || recipe.image || '/images/recipe-placeholder.svg'
             }
             alt={recipe.title || 'Recipe'}

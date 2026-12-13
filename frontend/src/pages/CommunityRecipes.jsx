@@ -324,7 +324,7 @@ export default function CommunityRecipes() {
               <Link to={`/recipe/community_${recipe._id}`} className="block">
                 <div className="relative">
                   <img
-                    src={recipe.image ? `${process.env.REACT_APP_API_URL || 'http://localhost:5000'}${recipe.image}` : '/images/recipe-placeholder.svg'}
+                    src={recipe.image ? `${(process.env.REACT_APP_API_URL || 'http://localhost:5000').replace(/\/api\/?$/, '')}${recipe.image}` : '/images/recipe-placeholder.svg'}
                     alt={recipe.title}
                     className="w-full h-48 object-cover"
                     onError={(e) => {
