@@ -1,4 +1,4 @@
-import { createContext, useState, useEffect } from "react"
+import { createContext, useState, useEffect, useCallback } from "react"
 import { useNavigate } from "react-router-dom"
 import { notificationSystem } from "../components/Notification"
 
@@ -231,8 +231,8 @@ export default function GlobalState({ children }) {
     }
   };
   
-  // Get user's saved recipes
-  const fetchSavedRecipes = async () => {
+  // Get user's saved recipes (memoized so effects that depend on it don't re-run every render)
+  const fetchSavedRecipes = useCallback(async () => {
     if (!user) {
       return []
     }
@@ -255,7 +255,7 @@ export default function GlobalState({ children }) {
       console.error(error)
       return []
     }
-  }
+  }, [user, API_URL])
 
   // Handle recipe search submit
   async function handleSubmit(event) {
@@ -345,8 +345,10 @@ export default function GlobalState({ children }) {
     setCommunityRecipes((prevRecipes) => [...prevRecipes, newRecipe]);
   }
 
-  // Fetch community recipes with filters
-  const fetchCommunityRecipes = async (filters = {}) => {
+  // Fetch community recipes with filters. Memoized: Home calls this from an
+  // effect, and since it updates context state a new function on every render
+  // would refetch in an endless loop.
+  const fetchCommunityRecipes = useCallback(async (filters = {}) => {
     // Community recipes should manage their own loading state
     try {
       // Build query string from filters
@@ -371,7 +373,7 @@ export default function GlobalState({ children }) {
       console.error(error);
       return [];
     }
-  };
+  }, [API_URL]);
 
   // Submit a new community recipe
   const submitCommunityRecipe = async (recipeData) => {
